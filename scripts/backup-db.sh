@@ -63,7 +63,8 @@ else
 fi
 gzip -t "$tmp"
 # A real dump ends with a "Dump completed" line; anything else means it stopped early.
-gzip -dc "$tmp" | tail -n 1 | grep -q 'Dump completed' || { echo "Dump looks incomplete" >&2; exit 1; }
+last_line="$(gzip -dc "$tmp" | tail -n 1)"
+[[ "$last_line" == *'Dump completed'* ]] || { echo "Dump looks incomplete" >&2; exit 1; }
 mv "$tmp" "$db_file"
 echo "Database: $db_file ($(du -h "$db_file" | cut -f1))"
 

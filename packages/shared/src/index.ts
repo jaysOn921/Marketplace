@@ -14,3 +14,5 @@ export * from './reviews.js';
 export * from './support.js';
 export * from './admin.js';
 export * from './two-step.js';
+export * from './translator.js';
+export * from './form-messages-sw.js';

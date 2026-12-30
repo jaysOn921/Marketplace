@@ -35,6 +35,7 @@ fi
 # Runs SQL from stdin and prints tab-separated rows (with a header row).
 sql() {
   if [ "$mode" = docker ]; then
+    # shellcheck disable=SC2016 # expanded inside the container, not here
     $COMPOSE exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot --batch "$MYSQL_DATABASE"'
   else
     # shellcheck source=SCRIPTDIR/lib-db-url.sh

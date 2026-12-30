@@ -1,8 +1,8 @@
 import { Router } from 'express';
 import type { ConversationResponse, ConversationsResponse } from '@tzed/shared';
-import { ipKeyGenerator, rateLimit } from 'express-rate-limit';
 import { idParam } from '../../lib/params.js';
 import { currentUser, requireAuth } from '../../middleware/auth.js';
+import { userLimiter } from '../../middleware/rate-limit.js';
 import * as messaging from './messaging.service.js';
 
 export function messagingRouter(rateLimited: boolean) {
@@ -10,20 +10,12 @@ export function messagingRouter(rateLimited: boolean) {
   router.use(requireAuth);
 
   // At most 30 messages a minute per person: plenty for a chat, too slow for spam.
-  const limit = rateLimited
-    ? rateLimit({
-        windowMs: 60_000,
-        limit: 30,
-        keyGenerator: (req) => (req.user ? `u${req.user.id}` : ipKeyGenerator(req.ip ?? '')),
-        handler: (_req, res) =>
-          res.status(429).json({
-            error: {
-              code: 'RATE_LIMITED',
-              message: 'You are sending messages too quickly. Please wait a moment.',
-            },
-          }),
-      })
-    : (_req: unknown, _res: unknown, next: () => void) => next();
+  const limit = userLimiter(
+    rateLimited,
+    1,
+    30,
+    'You are sending messages too quickly. Please wait a moment.',
+  );
 
   router.get('/', async (req, res) => {
     const body: ConversationsResponse = await messaging.listConversations(currentUser(req));

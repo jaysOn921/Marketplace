@@ -1,5 +1,11 @@
+import { createTranslator, FORM_MESSAGES_SW } from '@tzed/shared';
+import i18n from 'i18next';
 import type { z } from 'zod';
 import { ApiRequestError } from './api';
+
+const toSwahili = createTranslator(FORM_MESSAGES_SW);
+/** The shared schemas write their messages in English; show them in the site language. */
+const formMessage = (message: string) => (i18n.language === 'sw' ? toSwahili(message) : message);
 
 export type FieldErrors = Record<string, string>;
 
@@ -13,7 +19,7 @@ export function validate<S extends z.ZodType>(
   const errors: FieldErrors = {};
   for (const issue of result.error.issues) {
     const key = issue.path.join('.') || '_';
-    errors[key] ??= issue.message;
+    errors[key] ??= formMessage(issue.message);
   }
   return { data: null, errors };
 }
@@ -24,5 +30,5 @@ export function apiErrors(err: unknown): { fields: FieldErrors; message: string 
     const fields = err.fields;
     return { fields, message: Object.keys(fields).length ? null : err.message };
   }
-  return { fields: {}, message: err ? 'Something went wrong. Please try again.' : null };
+  return { fields: {}, message: err ? i18n.t('common.error') : null };
 }

@@ -9,7 +9,9 @@
 // Never kept: anything about the signed-in person (account, orders, messages, cart…). The page
 // also clears the listing cache on sign-out (lib/pwa.ts), as phones are often shared.
 
-const VERSION = 'v1';
+// Replaced with a fingerprint of the build (vite.config.ts), so every release is a new version:
+// phones then show the "new version" notice and drop the old release's files.
+const VERSION = '__BUILD__';
 const STATIC = `tzed-static-${VERSION}`;
 const SHELL = `tzed-shell-${VERSION}`;
 const PUBLIC = 'tzed-public'; // listings and photos; same name across versions, cleared on sign-out

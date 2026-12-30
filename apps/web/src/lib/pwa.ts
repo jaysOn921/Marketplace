@@ -136,7 +136,7 @@ export function registerServiceWorker() {
     window.location.reload();
   });
 
-  void navigator.serviceWorker.register('/sw.js').then((reg) => {
+  const started = navigator.serviceWorker.register('/sw.js').then((reg) => {
     // Only an update (a worker already controls the page) needs a reload; a first install doesn't.
     const offer = (worker: ServiceWorker | null) => {
       if (worker && navigator.serviceWorker.controller) set({ waitingWorker: worker });
@@ -153,6 +153,8 @@ export function registerServiceWorker() {
       if (document.visibilityState === 'visible') void reg.update().catch(() => undefined);
     });
   });
+  // Without it the site works as an ordinary website: no install, offline or notifications.
+  started.catch((err: unknown) => console.warn('Service worker not started', err));
 }
 
 /** Forgets the listings kept for offline reading (on sign-out: phones are often shared). */

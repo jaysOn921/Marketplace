@@ -9,7 +9,7 @@ import { testPushOutbox } from './push.service.js';
 
 const app = createApp();
 const phone = (n: number) => ({
-  endpoint: `https://push.example.com/send/phone-${n}`,
+  endpoint: `https://fcm.googleapis.com/fcm/send/phone-${n}`,
   keys: { p256dh: `key-${n}`, auth: `auth-${n}` },
 });
 
@@ -77,6 +77,38 @@ describe('phone notifications', () => {
     await client.post('/me/push', phone(3));
     await client.delete('/me', { password: TEST_PASSWORD });
     expect(await prisma.pushSubscription.count()).toBe(0);
+  });
+
+  it('only accepts real push services, never an internal or made-up address', async () => {
+    const client = await signIn((await createUser()).email);
+    const keys = { p256dh: 'k', auth: 'a' };
+    for (const endpoint of [
+      'https://127.0.0.1/x',
+      'https://mysql:3306/',
+      'https://169.254.169.254/latest/meta-data',
+      'https://evil.example.com/x',
+      'https://fcm.googleapis.com.evil.example.com/x',
+      'https://fcm.googleapis.com:8443/x',
+      'https://user@fcm.googleapis.com/x',
+      'http://fcm.googleapis.com/x',
+    ])
+      expect((await client.post('/me/push', { endpoint, keys })).status, endpoint).toBe(400);
+    for (const endpoint of [
+      'https://fcm.googleapis.com/fcm/send/a',
+      'https://updates.push.services.mozilla.com/wpush/v2/a',
+      'https://web.push.apple.com/a',
+      'https://wns2-par02p.notify.windows.com/w/?token=a',
+    ])
+      expect((await client.post('/me/push', { endpoint, keys })).status, endpoint).toBe(204);
+  });
+
+  it('keeps the ten newest phones per person', async () => {
+    const client = await signIn((await createUser()).email);
+    for (let i = 1; i <= 12; i++) await client.post('/me/push', phone(i));
+    const rows = await prisma.pushSubscription.findMany({ orderBy: { id: 'asc' } });
+    expect(rows.map((r) => r.endpoint)).toEqual(
+      Array.from({ length: 10 }, (_, i) => phone(i + 3).endpoint),
+    );
   });
 
   it('moves a phone to whoever signed in on it last', async () => {

@@ -1,13 +1,11 @@
 import type { Request } from 'express';
 import { ipKeyGenerator, rateLimit } from 'express-rate-limit';
 import type { ApiError } from '@tzed/shared';
+import { requestLocale, translate } from '../lib/i18n.js';
 
-const body: ApiError = {
-  error: {
-    code: 'RATE_LIMITED',
-    message: 'Too many attempts. Please wait a few minutes and try again.',
-  },
-};
+const rateLimited = (req: Request, message: string): ApiError => ({
+  error: { code: 'RATE_LIMITED', message: translate(message, requestLocale(req)) },
+});
 
 function limiter(windowMinutes: number, limit: number, key?: (req: Request) => string) {
   return rateLimit({
@@ -16,7 +14,10 @@ function limiter(windowMinutes: number, limit: number, key?: (req: Request) => s
     standardHeaders: 'draft-8',
     legacyHeaders: false,
     keyGenerator: (req) => ipKeyGenerator(req.ip ?? '') + (key ? `:${key(req)}` : ''),
-    handler: (_req, res) => res.status(429).json(body),
+    handler: (req, res) =>
+      res
+        .status(429)
+        .json(rateLimited(req, 'Too many attempts. Please wait a few minutes and try again.')),
   });
 }
 
@@ -51,7 +52,6 @@ export function userLimiter(
     standardHeaders: 'draft-8',
     legacyHeaders: false,
     keyGenerator: (req) => (req.user ? `u${req.user.id}` : ipKeyGenerator(req.ip ?? '')),
-    handler: (_req, res) =>
-      res.status(429).json({ error: { code: 'RATE_LIMITED', message } } satisfies ApiError),
+    handler: (req, res) => res.status(429).json(rateLimited(req, message)),
   });
 }

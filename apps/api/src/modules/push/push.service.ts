@@ -31,6 +31,9 @@ export interface PushMessage {
 /** In tests, sent notifications are collected here instead of going to a push service. */
 export const testPushOutbox: { endpoint: string; message: PushMessage }[] = [];
 
+/** Phones and browsers per person. */
+const MAX_DEVICES = 10;
+
 const hash = (endpoint: string) => createHash('sha256').update(endpoint).digest('hex');
 
 /** Saves this phone's subscription for the signed-in person (moving it if it was someone else's). */
@@ -48,6 +51,16 @@ export async function subscribe(user: AuthUser, input: unknown, req: Request) {
     create: { ...data, endpointHash: hash(endpoint) },
     update: data,
   });
+  // Browsers renew subscriptions now and then: keep the newest few, forget the rest.
+  const extra = await prisma.pushSubscription.findMany({
+    where: { userId: user.id },
+    orderBy: { id: 'desc' },
+    skip: MAX_DEVICES,
+    select: { id: true },
+  });
+  if (extra.length) {
+    await prisma.pushSubscription.deleteMany({ where: { id: { in: extra.map((s) => s.id) } } });
+  }
 }
 
 /** Stops notifications to one phone, e.g. when they turn it off or sign out there. */

@@ -295,6 +295,7 @@ See `docs/overview.md` for everything built so far.
 - [ ] **SMTP provider** for real emails, with a data processing agreement.
 
 **Can be built now**
+- [ ] Major upgrades that clear the last known package advisories: Prisma 6 → 8 (`effect`, used only by the migration tool) and i18next 25 → 27. Neither is reachable in TZed today.
 - [x] Installable app: install banner (Android) and Add to Home Screen tip (iPhone), offline reading of recent listings, new-version notice, phone notifications for orders, messages, problems and price drops (`scripts/pwa-check.sh`).
 - [ ] Play Store listing (wraps the installable app; needs a Google Play developer account, one-off $25).
 - [x] Age confirmation (18+) at sign-up, and a separate opt-in for marketing emails (changeable under My account → Emails).

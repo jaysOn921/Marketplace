@@ -159,7 +159,8 @@
   },
   "common": {
     "loading": "Loading…",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "error": "Something went wrong. Please try again."
   },
   "countries": {
     "TZ": "Tanzania",

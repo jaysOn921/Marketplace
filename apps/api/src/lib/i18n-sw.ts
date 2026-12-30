@@ -52,65 +52,7 @@ export const SW: Record<string, string> = {
   'This account is already active.': 'Akaunti hii tayari iko hai.',
   'This account is already suspended.': 'Akaunti hii tayari imesimamishwa.',
 
-  // ─── Form checks ─────────────────────────────────────────────────────────
-  'Enter a valid email address.': 'Weka barua pepe halali.',
-  'Enter a name.': 'Weka jina.',
-  'Enter your name.': 'Weka jina lako.',
-  'Enter a shop name.': 'Weka jina la duka.',
-  'Enter a title.': 'Weka kichwa.',
-  'Enter the town or city.': 'Weka mji.',
-  'Enter your town or city.': 'Weka mji wako.',
-  'Enter your password.': 'Weka nenosiri lako.',
-  'Enter your current password.': 'Weka nenosiri lako la sasa.',
-  'Enter your password to confirm.': 'Weka nenosiri lako ili kuthibitisha.',
-  'You need to accept the terms and privacy policy.':
-    'Unahitaji kukubali masharti na sera ya faragha.',
-  'You must be 18 or older to use TZed.': 'Lazima uwe na miaka 18 au zaidi kutumia TZed.',
-  'Enter the 6-digit code from your app, or a backup code.':
-    'Weka namba 6 kutoka kwenye programu yako, au namba ya akiba.',
-  'That code is not right. Check the app and try again.':
-    'Namba hiyo si sahihi. Angalia programu kisha ujaribu tena.',
-  'Please sign in again: the code step timed out or had too many tries.':
-    'Tafadhali ingia tena: hatua ya namba imepitwa na muda au imejaribiwa mara nyingi mno.',
-  'Two-step sign-in is already on.': 'Kuingia kwa hatua mbili tayari kumewashwa.',
-  'Two-step sign-in is not on for this user.':
-    'Kuingia kwa hatua mbili hakujawashwa kwa mtumiaji huyu.',
-  'Start the set-up again.': 'Anza kuweka upya.',
-  'Admins must keep two-step sign-in on.':
-    'Wasimamizi lazima waache kuingia kwa hatua mbili kukiwa kumewashwa.',
-  'Turn on two-step sign-in in My account to use the admin tools.':
-    'Washa kuingia kwa hatua mbili kwenye Akaunti yangu ili kutumia zana za wasimamizi.',
-  'Two-step sign-in was turned off': 'Kuingia kwa hatua mbili kumezimwa',
-  'The TZed team turned off two-step sign-in on your account, as you asked.':
-    'Timu ya TZed imezima kuingia kwa hatua mbili kwenye akaunti yako, kama ulivyoomba.',
-  "Sign in with your password and turn it on again from My account. If you didn't ask for this, contact support straight away.":
-    'Ingia kwa nenosiri lako kisha ukuwashe tena kupitia Akaunti yangu. Kama hukuomba hili, wasiliana na huduma kwa wateja mara moja.',
-  'Enter a valid phone number.': 'Weka namba ya simu halali.',
-  'Use at least {n} characters.': 'Tumia angalau herufi {n}.',
-  'Use at most {n} characters.': 'Tumia herufi {n} au chache zaidi.',
-  'At least 1.': 'Angalau 1.',
-  'At most {n}.': 'Zisizozidi {n}.',
-  'Add a short note about your decision.': 'Andika maelezo mafupi kuhusu uamuzi wako.',
-  'Add a short subject.': 'Andika kichwa kifupi.',
-  'Choose a rating from 1 to 5 stars.': 'Chagua nyota kuanzia 1 hadi 5.',
-  'Choose at least one seller to order from.': 'Chagua angalau muuzaji mmoja wa kuagiza kwake.',
-  'Describe the item in at least 20 characters.': 'Eleza bidhaa kwa angalau herufi 20.',
-  'Explain the outcome to both sides (at least 10 characters).':
-    'Eleza matokeo kwa pande zote mbili (angalau herufi 10).',
-  'Give a short reason (shown to the person).': 'Toa sababu fupi (itaonyeshwa kwa mhusika).',
-  'Please describe what happened (at least 10 characters).':
-    'Tafadhali eleza kilichotokea (angalau herufi 10).',
-  'Tell the seller what to fix (at least 5 characters).':
-    'Mweleze muuzaji cha kurekebisha (angalau herufi 5).',
-  'Tell us a bit more (at least 10 characters).': 'Tueleze zaidi kidogo (angalau herufi 10).',
-  'That looks too high for TZS per ZMW.': 'Hiyo inaonekana juu mno kwa TZS kwa ZMW moja.',
-  'That looks too low for TZS per ZMW.': 'Hiyo inaonekana chini mno kwa TZS kwa ZMW moja.',
-  'That price is too high.': 'Bei hiyo ni kubwa mno.',
-  'Write a message.': 'Andika ujumbe.',
-  'Write a reply.': 'Andika jibu.',
-  'Write at least a short paragraph.': 'Andika angalau aya fupi.',
-  'Choose a category.': 'Chagua kundi.',
-  'Choose a region or province in your country.': 'Chagua mkoa au jimbo katika nchi yako.',
+  // Form checks are in packages/shared/src/form-messages-sw.ts (the web app uses them too).
 
   // ─── Listings and photos ─────────────────────────────────────────────────
   'Listing not found.': 'Tangazo halikupatikana.',
@@ -188,6 +130,33 @@ export const SW: Record<string, string> = {
   'This ticket is closed. Please open a new one.': 'Tiketi hii imefungwa. Tafadhali fungua mpya.',
   'Help article not found.': 'Makala ya msaada haikupatikana.',
   'Article not found.': 'Makala haikupatikana.',
+
+  // ─── Admin tools and limits ──────────────────────────────────────────────
+  'Too many attempts. Please wait a few minutes and try again.':
+    'Umejaribu mara nyingi mno. Tafadhali subiri dakika chache kisha ujaribu tena.',
+  'You are sending messages too quickly. Please wait a moment.':
+    'Unatuma ujumbe kwa haraka mno. Tafadhali subiri kidogo.',
+  'You have opened several tickets recently. Please wait before opening another.':
+    'Umefungua tiketi kadhaa hivi karibuni. Tafadhali subiri kabla ya kufungua nyingine.',
+  "You've sent a lot of reports. Please wait a little before sending more.":
+    'Umetuma ripoti nyingi. Tafadhali subiri kidogo kabla ya kutuma zaidi.',
+  'This link is invalid or has expired. Please request a new one.':
+    'Kiungo hiki si halali au muda wake umeisha. Tafadhali omba kipya.',
+  "You can't change your own account here.": 'Huwezi kubadilisha akaunti yako mwenyewe hapa.',
+  "Admins can't be suspended.": 'Wasimamizi hawawezi kusimamishwa.',
+  "Admins can't be suspended from reports.": 'Wasimamizi hawawezi kusimamishwa kupitia ripoti.',
+  'There is no account to suspend.': 'Hakuna akaunti ya kusimamisha.',
+  'This user has no seller profile.': 'Mtumiaji huyu hana wasifu wa muuzaji.',
+  'This seller is already verified.': 'Muuzaji huyu tayari amethibitishwa.',
+  'This seller is not verified.': 'Muuzaji huyu hajathibitishwa.',
+  'Choose a top-level category as the parent.': 'Chagua kundi kuu kama kundi mama.',
+  "A category can't be its own parent.": 'Kundi haliwezi kuwa kundi mama lake lenyewe.',
+  'This category has subcategories, so it must stay top-level.':
+    'Kundi hili lina makundi madogo, hivyo lazima libaki kundi kuu.',
+  'Choose what to do, or dismiss the reports.': 'Chagua cha kufanya, au ondoa ripoti.',
+  'These reports have already been handled.': 'Ripoti hizi tayari zimeshughulikiwa.',
+  'These reports have just been handled by another admin.':
+    'Ripoti hizi zimeshughulikiwa sasa hivi na msimamizi mwingine.',
 
   // ─── Words used inside other messages ────────────────────────────────────
   buyer: 'mnunuzi',

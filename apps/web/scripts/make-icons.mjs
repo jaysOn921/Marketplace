@@ -33,6 +33,9 @@ const icons = [
   ['apple-touch-icon.png', 180, svg(20, false)],
 ];
 for (const [name, size, source] of icons) {
-  await sharp(Buffer.from(source)).resize(size, size).png({ compressionLevel: 9 }).toFile(new URL(name, out).pathname);
+  await sharp(Buffer.from(source))
+    .resize(size, size)
+    .png({ compressionLevel: 9 })
+    .toFile(new URL(name, out).pathname);
   console.log('wrote', name);
 }

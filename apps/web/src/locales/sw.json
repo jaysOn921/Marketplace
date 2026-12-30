@@ -159,7 +159,8 @@
   },
   "common": {
     "loading": "Inapakia…",
-    "cancel": "Ghairi"
+    "cancel": "Ghairi",
+    "error": "Kuna hitilafu. Tafadhali jaribu tena."
   },
   "countries": {
     "TZ": "Tanzania",

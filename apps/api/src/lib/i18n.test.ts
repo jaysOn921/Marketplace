@@ -6,6 +6,9 @@ import { testClient } from '../test/client.js';
 import { resetDb } from '../test/db.js';
 import { createListing, createSeller, createUser, TEST_PASSWORD } from '../test/factories.js';
 import { localeFrom, translate } from './i18n.js';
+import { FORM_MESSAGES_SW } from '@tzed/shared';
+import { readdirSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { SW } from './i18n-sw.js';
 
 describe('translate', () => {
@@ -27,7 +30,35 @@ describe('translate', () => {
 
   it('uses the same placeholders on both sides of the catalog', () => {
     const names = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
-    for (const [en, sw] of Object.entries(SW)) expect(names(sw), en).toEqual(names(en));
+    for (const [en, sw] of Object.entries({ ...SW, ...FORM_MESSAGES_SW }))
+      expect(names(sw), en).toEqual(names(en));
+  });
+
+  it('has Swahili for every error message in the code', () => {
+    // Finds the text given to AppError, zod checks and rate limits, so a new message without
+    // a translation fails here instead of showing up in English on the Swahili site.
+    const roots = ['../', '../../../../packages/shared/src/'].map((r) =>
+      fileURLToPath(new URL(r, import.meta.url)),
+    );
+    const files = roots.flatMap((root) =>
+      readdirSync(root, { recursive: true, encoding: 'utf8' })
+        .filter((f) => /\.ts$/.test(f) && !/\.test\.ts$|^config\.ts$|i18n-sw|messages-sw/.test(f))
+        .map((f) => root + f),
+    );
+    const message =
+      /(?:AppError\.\w+\(|new AppError\(\s*\d+,\s*'\w+',|\b(?:error|message):|userLimiter\([^'"]*)\s*('(?:[^'\\\n]|\\.)+'|"(?:[^"\\\n]|\\.)+")/g;
+    const missing = new Set<string>();
+    let checked = 0;
+    for (const file of files) {
+      for (const [, quoted] of readFileSync(file, 'utf8').matchAll(message)) {
+        const text = quoted!.slice(1, -1).replace(/\\(['"])/g, '$1');
+        if (!/^[A-Z“].* /.test(text)) continue;
+        checked++;
+        if (translate(text, 'sw') === text) missing.add(text);
+      }
+    }
+    expect(checked).toBeGreaterThan(150);
+    expect([...missing]).toEqual([]);
   });
 
   it('reads the language from the header', () => {

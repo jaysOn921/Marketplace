@@ -44,6 +44,8 @@ services:
       VAPID_SUBJECT: ${VAPID_SUBJECT:-mailto:support@tzed.local}
       SMTP_URL: ${SMTP_URL:?Set SMTP_URL in .env}
       MAIL_FROM: ${MAIL_FROM:-TZed <no-reply@tzed.local>}
+      RETENTION_JOB: ${RETENTION_JOB:-true}
+      ADMIN_TWO_STEP: ${ADMIN_TWO_STEP:-true}
       LOG_LEVEL: ${LOG_LEVEL:-info}
       SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-}
       SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-}

@@ -32,4 +32,15 @@ describe('Language', () => {
     await userEvent.click(screen.getByRole('button', { name: 'English' }));
     expect(await screen.findByRole('link', { name: 'Browse' })).toBeInTheDocument();
   });
+
+  it('shows form errors in Swahili, before anything is sent to the server', async () => {
+    mockApi({});
+    await i18n.changeLanguage('sw');
+    renderApp('/register');
+    await userEvent.click(await screen.findByRole('button', { name: 'Fungua akaunti' }));
+    expect(screen.getByText('Chagua Tanzania au Zambia.')).toBeInTheDocument();
+    expect(screen.getByText('Weka jina lako.')).toBeInTheDocument();
+    expect(screen.getByText('Tumia angalau herufi 8.')).toBeInTheDocument();
+    expect(screen.getByText('Lazima uwe na miaka 18 au zaidi kutumia TZed.')).toBeInTheDocument();
+  });
 });

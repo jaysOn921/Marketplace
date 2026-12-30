@@ -68,9 +68,29 @@ export const registerSchema = withPhone(
 );
 export type RegisterInput = z.input<typeof registerSchema>;
 
+/**
+ * The push services browsers use: Chrome, Edge, Samsung, Opera (Google), Firefox (Mozilla),
+ * Edge on Windows (Microsoft) and Safari (Apple). The server sends requests to these addresses,
+ * so any other host (an internal one above all) must be refused.
+ */
+const PUSH_HOSTS =
+  /^(fcm\.googleapis\.com|([a-z0-9-]+\.)*push\.services\.mozilla\.com|([a-z0-9-]+\.)+notify\.windows\.com|([a-z0-9-]+\.)*push\.apple\.com)$/;
+
+export function isPushServiceUrl(value: string): boolean {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.port && !url.username && PUSH_HOSTS.test(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
 /** A browser's push subscription, as PushSubscription.toJSON() gives it. */
 export const pushSubscriptionSchema = z.object({
-  endpoint: z.url({ protocol: /^https$/ }).max(1024),
+  endpoint: z
+    .string()
+    .max(1024)
+    .refine(isPushServiceUrl, { error: 'This browser’s notification service is not supported.' }),
   keys: z.object({ p256dh: z.string().min(1).max(255), auth: z.string().min(1).max(255) }),
 });
 export type PushSubscriptionInput = z.input<typeof pushSubscriptionSchema>;

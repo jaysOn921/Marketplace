@@ -4,7 +4,7 @@
 // VAPID keys in .env are needed for the notifications step.
 // Usage: scripts/pwa-check.sh   (or: node tests/e2e/pwa-flow.mjs <baseUrl>)
 import { execSync } from 'node:child_process';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright-core';
 
@@ -76,7 +76,10 @@ const fresh = await b.newContext({ extraHTTPHeaders });
 const q = await fresh.newPage();
 await q.goto(base + '/help');
 await q.evaluate(() => navigator.serviceWorker.ready);
-await q.evaluate(() => caches.delete('tzed-shell-v1'));
+await q.evaluate(async () => {
+  for (const key of await caches.keys())
+    if (key.startsWith('tzed-shell-')) await caches.delete(key);
+});
 await offline(fresh, true);
 await q.goto(base + '/orders');
 await q.getByRole('heading', { name: "You're offline" }).waitFor();
@@ -84,7 +87,34 @@ step('offline page when nothing is saved');
 await fresh.close();
 await offline(ctx, false);
 
-// 5. Notifications: sign in, allow, turn on
+// 5. A new release: people with the app open are told, and Reload moves them to it. The build
+// stamps sw.js with a fingerprint, so a different build is imitated by a different stamp.
+const swFile = new URL('../../apps/web/dist/sw.js', import.meta.url);
+const built = readFileSync(swFile, 'utf8');
+const stamp = /VERSION = '([0-9a-f]{12})'/.exec(built)?.[1];
+if (!stamp) throw new Error('dist/sw.js was not stamped with the build fingerprint');
+try {
+  await p.goto(base + '/');
+  await p.evaluate(() => navigator.serviceWorker.ready);
+  writeFileSync(swFile, built.replace(stamp, 'ffffffffffff'));
+  await p.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+  await p.getByText('A new version of TZed is ready.').waitFor();
+  await Promise.all([p.waitForEvent('load'), p.getByRole('button', { name: 'Reload' }).click()]);
+  await p.waitForFunction(async () => {
+    const keys = await caches.keys();
+    return (
+      keys.includes('tzed-static-ffffffffffff') &&
+      keys.filter((k) => k.startsWith('tzed-static-')).length === 1
+    );
+  });
+  if (await p.getByText('A new version of TZed is ready.').isVisible())
+    throw new Error('still offers the update after reloading');
+} finally {
+  writeFileSync(swFile, built);
+}
+step('a new release is offered, and Reload moves to it and drops the old files');
+
+// 6. Notifications: sign in, allow, turn on
 await ctx.grantPermissions(['notifications'], { origin: base });
 await p.goto(base + '/login');
 await p.getByLabel('Email', { exact: true }).fill('amina@demo.tzed.local');
@@ -113,7 +143,7 @@ if (result === 'on') {
   );
 }
 
-// 6. Signing out turns them off for this phone and forgets offline listings
+// 7. Signing out turns them off for this phone and forgets offline listings
 await p.goto(base + '/');
 await p.getByRole('button', { name: /menu/i }).first().click();
 await p.getByRole('button', { name: 'Sign out' }).click();
