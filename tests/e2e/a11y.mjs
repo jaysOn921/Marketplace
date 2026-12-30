@@ -127,6 +127,15 @@ for (const visitor of visitors) {
     // Sign in happens in English; every page after that uses the chosen language.
     if (lang !== 'en')
       await context.addInitScript((l) => localStorage.setItem('tzed.lang', l), lang);
+    // The demo conversation is about an item with a short name; real names are often long
+    // enough to push a phone layout wider than the screen.
+    await page.route(/\/api\/v1\/conversations\/\d+$/, async (route) => {
+      const response = await route.fetch();
+      const body = await response.json();
+      if (body.conversation)
+        body.conversation.listing.title = 'Kikapu cha ukindu, kikubwa '.repeat(4);
+      await route.fulfill({ response, json: body });
+    });
     for (const entry of visitor.pages) {
       const path = await resolvePath(page, entry);
       await page.goto(base + path);
