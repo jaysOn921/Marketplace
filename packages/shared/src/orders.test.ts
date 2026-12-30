@@ -4,7 +4,7 @@ import { availableOrderActions } from './orders.js';
 describe('availableOrderActions', () => {
   it('lets the seller accept or decline a new order, and the buyer cancel', () => {
     const order = { status: 'PLACED', paymentStatus: 'UNPAID' } as const;
-    expect(availableOrderActions(order, 'seller')).toEqual(['accept', 'decline', 'cancel']);
+    expect(availableOrderActions(order, 'seller')).toEqual(['accept', 'decline']);
     expect(availableOrderActions(order, 'buyer')).toEqual(['cancel']);
   });
 

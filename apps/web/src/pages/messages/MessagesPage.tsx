@@ -221,7 +221,7 @@ export function MessagesPage() {
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-semibold">{t('messages.title')}</h1>
-      <div className="grid h-[70vh] min-h-[28rem] overflow-hidden rounded-xl border border-stone-200 bg-white md:grid-cols-[20rem_1fr]">
+      <div className="grid h-[70vh] min-h-[28rem] grid-cols-[minmax(0,1fr)] overflow-hidden rounded-xl border border-stone-200 bg-white md:grid-cols-[20rem_minmax(0,1fr)]">
         <aside
           className={`min-h-0 overflow-y-auto border-stone-200 md:border-r ${id ? 'hidden md:block' : ''}`}
           aria-label={t('messages.inbox')}

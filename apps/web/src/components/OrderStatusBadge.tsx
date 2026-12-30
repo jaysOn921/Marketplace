@@ -21,8 +21,16 @@ export function OrderStatusBadge({ status }: { status: OrderStatus }) {
   );
 }
 
-export function PaymentBadge({ status }: { status: PaymentStatus }) {
+export function PaymentBadge({
+  status,
+  orderStatus,
+}: {
+  status: PaymentStatus;
+  orderStatus: OrderStatus;
+}) {
   const { t } = useTranslation();
+  // Nothing is due on an order that was declined or cancelled.
+  if (status === 'UNPAID' && ['DECLINED', 'CANCELLED'].includes(orderStatus)) return null;
   return (
     <span
       className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${

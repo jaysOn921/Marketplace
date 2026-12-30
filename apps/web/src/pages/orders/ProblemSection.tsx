@@ -4,8 +4,9 @@ import {
   type DisputeReason,
   type OrderDetail,
 } from '@tzed/shared';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router';
 import { DisputeThread } from '../../components/DisputeThread';
 import { Alert } from '../../components/Form';
 import { useDisputeReply, useOpenDispute, useOrderDispute } from '../../lib/disputes';
@@ -23,6 +24,11 @@ export function ProblemSection({ order }: { order: OrderDetail }) {
   const [details, setDetails] = useState('');
   const [errors, setErrors] = useState<FieldErrors>({});
   const { data: me } = useMe();
+  const { hash } = useLocation();
+  useEffect(() => {
+    // Notifications about a problem link here (/orders/12#problem).
+    if (hash === '#problem') document.getElementById('problem')?.scrollIntoView?.();
+  }, [hash, me]);
   // Admins handle problems from Admin → Problems, not as a party here.
   const parties = me?.id === order.buyer.id || me?.id === order.seller.id;
   if (!parties || (!order.dispute && !order.canDispute)) return null;

@@ -177,8 +177,8 @@ export const SW: Record<string, string> = {
   '{name} ordered {item} ({total}). Accept or decline it.':
     '{name} ameagiza {item} ({total}). Ikubali au uikatae.',
   'Order accepted': 'Oda imekubaliwa',
-  'The seller accepted your order for {item}. You can now see their contact details.':
-    'Muuzaji amekubali oda yako ya {item}. Sasa unaweza kuona mawasiliano yake.',
+  'The seller accepted your order for {item}. Agree on payment and delivery in TZed messages.':
+    'Muuzaji amekubali oda yako ya {item}. Kubalianeni kuhusu malipo na usafirishaji kupitia jumbe za TZed.',
   'Order declined': 'Oda imekataliwa',
   'The seller declined your order for {item}. Reason: {reason}':
     'Muuzaji amekataa oda yako ya {item}. Sababu: {reason}',

@@ -64,7 +64,8 @@ export function availableOrderActions(
     if (a === 'mark-paid') return order.paymentStatus === 'UNPAID';
     if (a === 'report-paid') return order.paymentStatus === 'UNPAID' && !order.buyerPaidAt;
     if (a === 'received') return !received;
-    if (a === 'cancel') return !received;
+    // A seller declines a new order (with a reason); cancelling is for one already accepted.
+    if (a === 'cancel') return !received && !(role === 'seller' && order.status === 'PLACED');
     return true;
   });
 }

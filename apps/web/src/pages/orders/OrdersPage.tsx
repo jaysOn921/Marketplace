@@ -108,7 +108,7 @@ export function OrdersPage() {
                   </p>
                   <div className="mt-1 flex flex-wrap gap-1.5">
                     <OrderStatusBadge status={o.status} />
-                    <PaymentBadge status={o.paymentStatus} />
+                    <PaymentBadge status={o.paymentStatus} orderStatus={o.status} />
                   </div>
                 </div>
                 <div className="text-right text-sm">

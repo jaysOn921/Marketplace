@@ -55,6 +55,7 @@ const visitors = [
       '/cart',
       '/saved',
       '/messages',
+      'first-thread',
       '/notifications',
       '/support/tickets',
     ],
@@ -106,6 +107,7 @@ async function resolvePath(page, path) {
     return link.getAttribute('href');
   };
   if (path === 'first-listing') return find('/search', 'main a[href^="/listings/"]');
+  if (path === 'first-thread') return find('/messages', 'main a[href^="/messages/"]');
   if (path === 'first-order') return find('/orders', 'main a[href^="/orders/"]');
   return path;
 }
@@ -138,7 +140,23 @@ for (const visitor of visitors) {
       );
       const overflow =
         size === 'phone' &&
-        (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth));
+        (await page.evaluate(() => {
+          if (document.documentElement.scrollWidth > window.innerWidth) return true;
+          // Also controls and text cut off inside a box that hides what doesn't fit.
+          return [
+            ...document.querySelectorAll('main :is(button, a, input, textarea, select, p)'),
+          ].some((el) => {
+            const box = el.getBoundingClientRect();
+            if (!box.width || box.right <= window.innerWidth + 1) return false;
+            for (let up = el.parentElement; up; up = up.parentElement)
+              if (
+                /auto|scroll/.test(getComputedStyle(up).overflowX) &&
+                up.scrollWidth > up.clientWidth
+              )
+                return up.scrollHeight > up.clientHeight; // a sideways strip is fine
+            return true;
+          });
+        }));
       const violations = result.violations.map((v) => ({
         id: v.id,
         impact: v.impact,
@@ -149,7 +167,7 @@ for (const visitor of visitors) {
       if (overflow) serious++;
       report.push({ who: visitor.who, size, path, overflow, violations });
       const summary = violations.map((v) => `${v.impact}: ${v.id} (${v.targets.length})`);
-      if (overflow) summary.unshift('scrolls sideways on a phone');
+      if (overflow) summary.unshift('scrolls sideways or cuts something off on a phone');
       console.log(
         `${summary.length ? '✗' : '✓'} ${visitor.who} ${size} ${path}${summary.length ? '\n    ' + summary.join('\n    ') : ''}`,
       );

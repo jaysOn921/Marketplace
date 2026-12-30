@@ -240,7 +240,9 @@ describe('Order page', () => {
     expect(screen.getByText('≈ K 7,238.10')).toBeInTheDocument();
     expect(screen.getByText(/Converted at K 1 = TSh 105 on/)).toBeInTheDocument();
     expect(
-      screen.getByText('Contact details are shared once the seller accepts the order.'),
+      screen.getByText(
+        'You can already message each other. A phone number is shown here after the order is accepted, if they chose to share it.',
+      ),
     ).toBeInTheDocument();
   });
 

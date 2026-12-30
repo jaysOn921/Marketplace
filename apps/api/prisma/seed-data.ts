@@ -128,7 +128,7 @@ export const FAQ_ARTICLES = [
     slug: 'verified-sellers',
     topic: 'safety',
     title: 'Verified sellers, completed sales and reply times',
-    body: `A "Verified seller" badge means the TZed team has checked the seller's identity (for example a national ID or business registration) and that their phone number and location are real. It doesn't guarantee every sale, so still follow the safety tips: pay only after the seller accepts your order, and check the item when you can.
+    body: `A "Verified seller" badge means the TZed team has checked the seller's contact details and their record on TZed, such as completed sales and reviews. TZed doesn't collect or check ID documents. The badge doesn't guarantee every sale, so still follow the safety tips: pay only after the seller accepts your order, and check the item when you can.
 
 "Completed sales" counts orders the seller has finished on TZed.
 

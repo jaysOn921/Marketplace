@@ -194,7 +194,7 @@
       "intro": "Nunua na uuze kati ya Tanzania na Zambia. Akaunti moja inatosha kwa yote mawili.",
       "submit": "Fungua akaunti",
       "haveAccount": "Tayari una akaunti?",
-      "phoneHint": "Inaonyeshwa tu kwa wanunuzi ambao umekubali oda zao.",
+      "phoneHint": "Ni siri isipokuwa ukichagua kuionyesha kwenye oda.",
       "passwordHint": "Angalau herufi {{min}}.",
       "consentPrefix": "Nakubaliana na",
       "consentAnd": "na",
@@ -325,7 +325,8 @@
       "MESSAGES": "Jumbe za TZed tu",
       "PHONE": "Simu (baada ya oda kukubaliwa)",
       "BOTH": "Jumbe na simu"
-    }
+    },
+    "contactHint": "Ukichagua simu, namba yako itaonyeshwa kwa mnunuzi baada tu ya kukubali oda yake."
   },
   "legal": {
     "draftNotice": "Rasimu, imesasishwa 25 Oktoba 2026. Maandishi ndani ya [mabano] yatajazwa kabla ya kuzinduliwa, baada ya mapitio ya kisheria.",
@@ -852,9 +853,12 @@
     "buyer": "Mnunuzi",
     "phone": "Simu:",
     "noPhone": "Wanapendelea namba yao ibaki siri. Tumia jumbe za TZed kuwasiliana.",
-    "contactAfterAccept": "Mawasiliano yanatolewa muuzaji akishakubali oda.",
+    "contactAfterAccept": "Mnaweza kutumiana ujumbe sasa. Namba ya simu itaonyeshwa hapa oda ikishakubaliwa, ikiwa mhusika amechagua kuionyesha.",
     "timeline": "Mfuatano",
-    "safety": "Lipa tu baada ya muuzaji kukubali, na ikiwezekana kagua bidhaa kabla ya kulipa. Kuna tatizo?",
+    "safety": {
+      "buyer": "Lipa tu baada ya muuzaji kukubali, na ikiwezekana kagua bidhaa kabla ya kulipa. Kuna tatizo?",
+      "seller": "Tuma bidhaa mkishakubaliana jinsi utakavyolipwa, na hakikisha pesa zimefika kabla ya kurekodi malipo. Kuna tatizo?"
+    },
     "actions": {
       "accept": "Kubali oda",
       "decline": "Kataa",
@@ -890,7 +894,7 @@
     "next": {
       "buyer": {
         "PLACED": "Inasubiri muuzaji akubali. Usilipe bado.",
-        "ACCEPTED": "Muuzaji amekubali. Kubalianeni kuhusu malipo na usafirishaji kwa kutumia mawasiliano yaliyo hapa chini. Bonyeza \"Nimelipa\" baada ya kulipa, na \"Nimeipokea\" ukishapata bidhaa.",
+        "ACCEPTED": "Muuzaji amekubali. Kubalianeni kuhusu malipo na usafirishaji kupitia jumbe za TZed. Bonyeza \"Nimelipa\" baada ya kulipa, na \"Nimeipokea\" ukishapata bidhaa.",
         "READY": "Bidhaa yako iko tayari kufuatwa au iko njiani. Bonyeza \"Nimeipokea\" ukishaipata; kisha muuzaji ataikamilisha oda.",
         "COMPLETED": "Oda hii imekamilika. Asante kwa kununua TZed!",
         "DECLINED": "Muuzaji amekataa oda hii.",
@@ -921,7 +925,11 @@
     "messageSeller": "Mtumie muuzaji ujumbe",
     "messageBuyer": "Mtumie mnunuzi ujumbe",
     "items": "Bidhaa",
-    "qtyTimesPrice": "{{quantity}} × {{price}}"
+    "qtyTimesPrice": "{{quantity}} × {{price}}",
+    "customs": {
+      "buyer": "Ushuru wa forodha hukubaliwa kati yako na muuzaji. TZed haishughulikii forodha.",
+      "seller": "Kubalianeni na mnunuzi nani atalipa ushuru wa forodha, na bidhaa itatumwaje. TZed haishughulikii forodha."
+    }
   },
   "header": {
     "messages": "Jumbe",
@@ -1163,7 +1171,7 @@
   "trust": {
     "verified": "Muuzaji aliyethibitishwa",
     "verifiedShort": "Amethibitishwa",
-    "verifiedMeans": "Timu ya TZed imekagua utambulisho na mawasiliano ya muuzaji huyu.",
+    "verifiedMeans": "Timu ya TZed imekagua mawasiliano na rekodi ya mauzo ya muuzaji huyu. TZed haikagui vitambulisho.",
     "learnMore": "Hii ina maana gani",
     "completed_one": "Mauzo {{count}} yaliyokamilika",
     "completed_other": "Mauzo {{count}} yaliyokamilika",

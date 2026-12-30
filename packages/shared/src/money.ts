@@ -43,11 +43,14 @@ export function formatAmount(amount: number, currency: CurrencyCode): string {
 }
 
 /**
- * Parses what a user typed ("25,000", "1 250.5", "K 300") into a number.
+ * Parses what a user typed ("25,000", "1 250.5", "K 300") into a number. Dots before groups
+ * of three digits are thousands ("45.000" is forty-five thousand): neither currency has
+ * three decimals, and reading it as 45 would price an item a thousand times too low.
  * Returns null for empty or invalid input.
  */
 export function parseAmount(input: string): number | null {
-  const cleaned = input.replace(/[\s,]/g, '').replace(/^(TSh|TZS|ZMW|K)/i, '');
+  let cleaned = input.replace(/[\s,]/g, '').replace(/^(TSh|TZS|ZMW|K)/i, '');
+  if (/^[1-9]\d{0,2}(\.\d{3})+$/.test(cleaned)) cleaned = cleaned.replace(/\./g, '');
   if (cleaned === '' || !/^\d*\.?\d*$/.test(cleaned) || cleaned === '.') return null;
   const value = Number(cleaned);
   return Number.isFinite(value) ? value : null;

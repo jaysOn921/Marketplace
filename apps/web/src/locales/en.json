@@ -194,7 +194,7 @@
       "intro": "Buy and sell across Tanzania and Zambia. One account does both.",
       "submit": "Create account",
       "haveAccount": "Already have an account?",
-      "phoneHint": "Only shown to buyers you've accepted an order from.",
+      "phoneHint": "Private unless you choose to share it on orders.",
       "passwordHint": "At least {{min}} characters.",
       "consentPrefix": "I agree to the",
       "consentAnd": "and the",
@@ -325,7 +325,8 @@
       "MESSAGES": "TZed messages only",
       "PHONE": "Phone (after an order is accepted)",
       "BOTH": "Messages and phone"
-    }
+    },
+    "contactHint": "If you choose phone, your number is shown to a buyer only after you accept their order."
   },
   "legal": {
     "draftNotice": "Draft, last updated 25 October 2026. Text in [brackets] is filled in before launch, after legal review.",
@@ -852,9 +853,12 @@
     "buyer": "Buyer",
     "phone": "Phone:",
     "noPhone": "They prefer to keep their number private. Use TZed messages to stay in touch.",
-    "contactAfterAccept": "Contact details are shared once the seller accepts the order.",
+    "contactAfterAccept": "You can already message each other. A phone number is shown here after the order is accepted, if they chose to share it.",
     "timeline": "Timeline",
-    "safety": "Pay only after the seller accepts, and check the item before paying when you can. Something wrong?",
+    "safety": {
+      "buyer": "Pay only after the seller accepts, and check the item before paying when you can. Something wrong?",
+      "seller": "Send the item only when you've agreed how you'll be paid, and check the money has arrived before you record it. Something wrong?"
+    },
     "actions": {
       "accept": "Accept order",
       "decline": "Decline",
@@ -890,7 +894,7 @@
     "next": {
       "buyer": {
         "PLACED": "Waiting for the seller to accept. Don't pay yet.",
-        "ACCEPTED": "The seller accepted. Agree on payment and delivery with them, using the contact details below. Tap \"I've paid\" after paying, and \"I've received it\" once you have the item.",
+        "ACCEPTED": "The seller accepted. Agree on payment and delivery with them in TZed messages. Tap \"I've paid\" after paying, and \"I've received it\" once you have the item.",
         "READY": "Your item is ready for collection or on its way. Tap \"I've received it\" once you have it; the seller then completes the order.",
         "COMPLETED": "This order is complete. Thanks for buying on TZed!",
         "DECLINED": "The seller declined this order.",
@@ -921,7 +925,11 @@
     "messageSeller": "Message the seller",
     "messageBuyer": "Message the buyer",
     "items": "Items",
-    "qtyTimesPrice": "{{quantity}} × {{price}}"
+    "qtyTimesPrice": "{{quantity}} × {{price}}",
+    "customs": {
+      "buyer": "Import duties and customs are agreed between you and the seller. TZed doesn't handle customs.",
+      "seller": "Agree with the buyer who pays import duties and customs, and how the item will be sent. TZed doesn't handle customs."
+    }
   },
   "header": {
     "messages": "Messages",
@@ -1138,7 +1146,7 @@
   "trust": {
     "verified": "Verified seller",
     "verifiedShort": "Verified",
-    "verifiedMeans": "The TZed team has checked this seller’s identity and contact details.",
+    "verifiedMeans": "The TZed team has checked this seller’s contact details and sales record. TZed doesn’t check ID documents.",
     "learnMore": "What this means",
     "completed_one": "{{count}} completed sale",
     "completed_other": "{{count}} completed sales",

@@ -80,6 +80,10 @@ export const FORM_MESSAGES_SW: Record<string, string> = {
   'Please tell us what is wrong.': 'Tafadhali tueleze tatizo ni nini.',
   'This browser’s notification service is not supported.':
     'Huduma ya arifa ya kivinjari hiki haitumiki hapa.',
+  'Choose at least one way to get the item to the buyer.':
+    'Chagua angalau njia moja ya kumfikishia mnunuzi bidhaa.',
+  'Please confirm you understand import duty may apply to cross-border orders.':
+    'Tafadhali thibitisha unaelewa kuwa ushuru wa forodha unaweza kutozwa kwa oda za kuvuka mpaka.',
   'Enter the rate.': 'Weka kiwango.',
   'Enter a rate above zero.': 'Weka kiwango kilicho zaidi ya sifuri.',
   'Enter a Tanzanian number, e.g. 0712 345 678.': 'Weka namba ya Tanzania, k.m. 0712 345 678.',

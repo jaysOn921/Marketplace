@@ -278,7 +278,7 @@ export function OrderPage() {
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <h1 className="text-2xl font-semibold">{t('order.title', { id: order.id })}</h1>
           <OrderStatusBadge status={order.status} />
-          <PaymentBadge status={order.paymentStatus} />
+          <PaymentBadge status={order.paymentStatus} orderStatus={order.status} />
         </div>
         <p className="text-sm text-stone-500">
           {t('order.placedOn', { date: when(order.createdAt) })}
@@ -397,7 +397,7 @@ export function OrderPage() {
             </p>
           )}
           {order.deliveryMethod === 'CROSS_BORDER' && (
-            <p className="mt-2 text-xs text-stone-500">{t('listing.crossBorder.customs')}</p>
+            <p className="mt-2 text-xs text-stone-500">{t(`order.customs.${order.role}`)}</p>
           )}
         </section>
         <Contact order={order} />
@@ -415,14 +415,17 @@ export function OrderPage() {
                 )}
               </p>
               <p className="text-xs text-stone-500">{when(e.createdAt)}</p>
-              {e.note && <p className="text-stone-600">“{e.note}”</p>}
+              {/* A problem's reason is stored in English; the section below shows it translated. */}
+              {e.note && e.type !== 'dispute_opened' && (
+                <p className="text-stone-600">“{e.note}”</p>
+              )}
             </li>
           ))}
         </ol>
       </section>
 
       <p className="text-xs text-stone-500">
-        {t('order.safety')}{' '}
+        {t(`order.safety.${order.role}`)}{' '}
         <Link to="/help" className="underline">
           {t('footer.help')}
         </Link>

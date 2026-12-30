@@ -149,7 +149,7 @@ function ListingForm({ listing }: { listing?: ListingDetail }) {
     const payload = {
       ...values,
       condition: values.condition as ListingCondition,
-      price: values.price.replace(/[\s,]/g, ''),
+      price: String(parseAmount(values.price) ?? values.price),
     };
     const { errors } = validate(listingCreateSchema, payload);
     setErrors(errors ?? {});

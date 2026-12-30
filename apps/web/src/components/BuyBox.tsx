@@ -80,7 +80,15 @@ export function BuyBox({ listing }: { listing: ListingDetail }) {
       </p>,
     );
   }
-  if (!me.emailVerified) return box(<Alert kind="info">{t('buy.verifyFirst')}</Alert>);
+  if (!me.emailVerified)
+    return box(
+      <Alert kind="info">
+        {t('buy.verifyFirst')}{' '}
+        <Link to="/account" className="font-medium underline">
+          {t('account.verify.resend')}
+        </Link>
+      </Alert>,
+    );
 
   const options = deliveryOptionsFor(listing, me.countryCode);
   const buyerCurrency: CurrencyCode = me.currency;

@@ -62,7 +62,7 @@ export function RegisterPage() {
           </Alert>
         )}
 
-        <fieldset>
+        <fieldset data-invalid={Boolean(err('countryCode'))}>
           <legend className="mb-1 block text-sm font-medium text-stone-800">
             {t('auth.fields.country')}
           </legend>

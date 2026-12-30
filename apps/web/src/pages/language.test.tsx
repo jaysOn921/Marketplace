@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
 import i18n from '../i18n';
@@ -42,5 +42,7 @@ describe('Language', () => {
     expect(screen.getByText('Weka jina lako.')).toBeInTheDocument();
     expect(screen.getByText('Tumia angalau herufi 8.')).toBeInTheDocument();
     expect(screen.getByText('Lazima uwe na miaka 18 au zaidi kutumia TZed.')).toBeInTheDocument();
+    // The first field to fix is focused, so it's in view on a phone.
+    await waitFor(() => expect(document.activeElement).toHaveAttribute('type', 'radio'));
   });
 });

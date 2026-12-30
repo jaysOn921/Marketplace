@@ -9,6 +9,23 @@ const formMessage = (message: string) => (i18n.language === 'sw' ? toSwahili(mes
 
 export type FieldErrors = Record<string, string>;
 
+/**
+ * Brings the first field with an error into view and focuses it, once it's marked. On a phone
+ * the button is often far below the field, and nothing would seem to happen otherwise.
+ */
+function focusFirstError() {
+  setTimeout(() => {
+    const field = document.querySelector<HTMLElement>(
+      'main :is([aria-invalid="true"], [data-invalid="true"])',
+    );
+    const target = field?.matches('input, select, textarea')
+      ? field
+      : field?.querySelector('input');
+    target?.focus({ preventScroll: true });
+    field?.scrollIntoView?.({ block: 'center' });
+  });
+}
+
 /** Validates with a shared schema; returns the parsed data or field errors (first per field). */
 export function validate<S extends z.ZodType>(
   schema: S,
@@ -21,6 +38,7 @@ export function validate<S extends z.ZodType>(
     const key = issue.path.join('.') || '_';
     errors[key] ??= formMessage(issue.message);
   }
+  focusFirstError();
   return { data: null, errors };
 }
 

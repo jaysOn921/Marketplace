@@ -306,7 +306,7 @@ const MESSAGES: Record<
 > = {
   accept: (t) => ({
     title: 'Order accepted',
-    body: `The seller accepted your order for ${t}. You can now see their contact details.`,
+    body: `The seller accepted your order for ${t}. Agree on payment and delivery in TZed messages.`,
   }),
   decline: (t, r) => ({
     title: 'Order declined',

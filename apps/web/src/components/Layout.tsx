@@ -1,7 +1,6 @@
-import { Suspense } from 'react';
-import { useState } from 'react';
+import { Suspense, useLayoutEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router';
+import { Link, NavLink, Outlet, useLocation, useNavigate, useNavigationType } from 'react-router';
 import { ConverterMenu } from './ConverterMenu';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { HeaderIcons } from './HeaderIcons';
@@ -30,7 +29,22 @@ function Logo() {
   );
 }
 
+/**
+ * Opens each new page at the top. Going back is left to the browser, which returns to where
+ * the person was in the list; links to a part of a page (#problem) are left to that page.
+ */
+function useScrollToTop() {
+  const { pathname, hash } = useLocation();
+  const type = useNavigationType();
+  useLayoutEffect(() => {
+    if (type !== 'POP' && !hash) window.scrollTo(0, 0);
+    // Only when the page changes, not its filters or tabs.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
+}
+
 export function Layout() {
+  useScrollToTop();
   const { t } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
   const { data: user } = useMe();

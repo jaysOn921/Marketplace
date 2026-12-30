@@ -135,7 +135,7 @@ export function PushPrompt({ context }: { context: 'buyer' | 'seller' }) {
       aria-label={t('push.title')}
       className="flex flex-wrap items-center gap-3 rounded-xl border border-brand-100 bg-brand-50 p-4 text-sm"
     >
-      <p className="min-w-0 flex-1 text-stone-800">{t(`push.prompt.${context}`)}</p>
+      <p className="min-w-0 grow basis-60 text-stone-800">{t(`push.prompt.${context}`)}</p>
       <div className="flex gap-1">
         <button
           type="button"

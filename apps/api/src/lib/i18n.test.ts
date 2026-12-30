@@ -46,7 +46,7 @@ describe('translate', () => {
         .map((f) => root + f),
     );
     const message =
-      /(?:AppError\.\w+\(|new AppError\(\s*\d+,\s*'\w+',|\b(?:error|message):|userLimiter\([^'"]*)\s*('(?:[^'\\\n]|\\.)+'|"(?:[^"\\\n]|\\.)+")/g;
+      /(?:AppError\.\w+\(|new AppError\(\s*\d+,\s*'\w+',|\b(?:error|message):|_MESSAGE =|userLimiter\([^'"]*)\s*('(?:[^'\\\n]|\\.)+'|"(?:[^"\\\n]|\\.)+")/g;
     const missing = new Set<string>();
     let checked = 0;
     for (const file of files) {

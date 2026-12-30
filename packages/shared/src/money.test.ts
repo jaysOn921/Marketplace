@@ -34,6 +34,10 @@ describe('parseAmount', () => {
   it('accepts commas, spaces and currency prefixes', () => {
     expect(parseAmount('25,000')).toBe(25000);
     expect(parseAmount('1 250.5')).toBe(1250.5);
+    expect(parseAmount('45.000')).toBe(45000);
+    expect(parseAmount('1.250.000')).toBe(1250000);
+    expect(parseAmount('45.50')).toBe(45.5);
+    expect(parseAmount('0.125')).toBe(0.125);
     expect(parseAmount('K 300')).toBe(300);
     expect(parseAmount('TSh 10,000')).toBe(10000);
   });
